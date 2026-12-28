@@ -495,7 +495,7 @@ const mk=()=>ls.get('manken',{govde:'e',ten:TENLER[1],yuz:null});
 function urlOf(it){if(!it.blob)return null;let u=urls.get(it.id);if(!u){u=URL.createObjectURL(it.blob);urls.set(it.id,u)}return u}
 const SHORT=['Tişört','Polo','Body','Bluz'];
 function garment(p,M){
- const s=slotOf(p),c=renkOf(p).hex,st='stroke="rgba(0,0,0,.28)" stroke-width="1.2" stroke-linejoin="round"',u=p.cut?urlOf(p):null;
+ const s=slotOf(p),c=renkOf(p).hex,st='stroke="rgba(0,0,0,.28)" stroke-width="1.2" stroke-linejoin="round"',u=null;
  const img=(x,y,w,h)=>`<image href="${u}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
  const sh=M.govde==='k'?8:0;
  if(s==='ust'){if(u)return img(32,86,136,146);const sl=SHORT.includes(p.tur)?150:224;return `<path d="M${60+sh} 94 Q100 86 ${140-sh} 94 L${160-sh} 112 L${158-sh} ${sl} L${143-sh} ${sl} L${138-sh} 128 L${136-sh/2} 226 L${64+sh/2} 226 L${62+sh} 128 L${57+sh} ${sl} L${42+sh} ${sl} L${40+sh} 112 Z" fill="${c}" ${st}/>`}
