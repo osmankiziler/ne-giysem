@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bugün ne giysem</title>
+<meta name="theme-color" content="#3d1d43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ne giysem">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="description" content="Kişisel dolap ve günlük kombin uygulaması. Kıyafet fotoğraflarını telefona ekleyip türünü, rengini, kalınlığını ve tarzını işaretlersin; sabah havaya ve o günkü ruh haline göre birkaç kombin ve renk önerisi alırsın. Hesap gerektirmez, her şey telefonda kalır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#17101a);--ink:light-dark(#1d1420,#f3ecf4);--mute:light-dark(#6d6272,#b6a9ba);
+--band:light-dark(#3d1d43,#2a1530);--bandink:#fbeefc;--card:light-dark(#f4eff5,#231a27);--line:light-dark(#e2d9e4,#3a2e3e);
+--acc:#ff6a3d;--acc2:light-dark(#3d1d43,#e7c7ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--band);color:var(--bandink);padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 22px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.15;margin:0 0 10px;font-weight:800}
+h3{font-size:16px;margin:0 0 8px;font-weight:600}
+.sub{opacity:.85;margin:0}
+main{padding:18px max(16px,env(safe-area-inset-left)) 24px}
+.view[hidden]{display:none}
+.wx{display:flex;gap:14px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.wx .t{font-size:56px;font-weight:800;line-height:1}
+.wx .d{flex:1 1 180px}
+.wx .d b{display:block;font-size:18px}
+.wxbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ghost{background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:9px 16px;min-height:44px}
+header .ghost{color:var(--bandink)}
+.manual{margin-top:12px;display:none}
+.manual.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;min-height:44px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--acc2);color:var(--bg);border-color:var(--acc2)}
+header .chip{background:transparent;color:var(--bandink);border-color:rgba(255,255,255,.4)}
+header .chip[aria-pressed=true]{background:var(--bandink);color:#3d1d43;border-color:var(--bandink)}
+.q{margin:0 0 18px}
+.go{display:block;width:100%;background:var(--acc);color:#fff;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:18px;min-height:52px}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.empty{background:var(--card);border-radius:16px;padding:18px}
+.outs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px}
+.out{flex:0 0 min(88%,420px);scroll-snap-align:start;background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.out .n{font-size:13px;color:var(--mute);font-weight:600}
+.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pc{background:var(--bg);border-radius:12px;overflow:hidden;position:relative;aspect-ratio:1}
+.pc img,.pc svg{width:100%;height:100%;object-fit:cover;display:block}
+.pc span{position:absolute;left:6px;bottom:6px;background:rgba(20,10,22,.72);color:#fff;font-size:13px;padding:2px 8px;border-radius:999px}
+.pal{display:flex;height:18px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.pal i{flex:1}
+.why{margin:0;padding-left:18px;font-size:15px}
+.why li{margin:2px 0}
+.acc{font-size:14px;display:flex;gap:8px;align-items:center}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none;display:inline-block}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:11px 16px;min-height:44px;font-weight:600;background:var(--acc2);color:var(--bg)}
+.btn.alt{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.btn.warn{background:#b3261e;color:#fff}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.today{background:var(--card);border-radius:16px;padding:14px;margin:14px 0}
+.today .sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.today .sw span{display:flex;align-items:center;gap:6px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.it{border:0;padding:0;background:var(--card);border-radius:14px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.it .im{aspect-ratio:1;background:var(--bg)}
+.it .im img,.it .im svg{width:100%;height:100%;object-fit:cover;display:block}
+.it .cap{padding:6px 8px;font-size:13px;display:flex;align-items:center;gap:6px}
+.addbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.addbar label.btn{display:inline-flex;align-items:center}
+.addbar input{position:absolute;width:1px;height:1px;opacity:0}
+.sec{margin:18px 0 8px;font-size:15px;color:var(--mute);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;max-width:220px;border:0;background:transparent;padding:10px 4px;min-height:60px;font-weight:600;color:var(--mute);font-size:15px}
+nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+.sheet{position:fixed;inset:0;background:rgba(10,5,12,.55);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet[hidden]{display:none}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.panel .ph{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.panel .ph .pc{width:96px;flex:none}
+.field{margin:12px 0}
+.field>b{display:block;font-size:14px;margin-bottom:6px}
+.sw2{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);padding:0}
+.sw2[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--bg);font-size:16px;min-height:44px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:0 0 14px}
+.msg{font-size:15px;margin:8px 0 0}
+.banner{background:#fff1d6;color:#5a3b00;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.banner[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.outs{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Bugün ne giysem?</h1>
+  <p class="sub" id="dateLine"></p>
+  <div class="wx">
+   <div class="t" id="wxT">–</div>
+   <div class="d"><b id="wxCond">Hava bilgisi yok</b><span id="wxMore">Havayı getir ya da kendin seç.</span></div>
+  </div>
+  <div class="wxbtns">
+   <button class="ghost" id="wxFetch" type="button">Konumumla havayı getir</button>
+   <button class="ghost" id="wxManualBtn" type="button">Havayı kendim seçeyim</button>
+  </div>
+  <div class="manual" id="wxManual">
+   <div class="chips" id="wxBands" role="group" aria-label="Dışarısı nasıl"></div>
+   <div class="chips" id="wxFlags" style="margin-top:8px" role="group" aria-label="Ek durum"></div>
+  </div>
+  <p class="note" id="wxNote" style="color:rgba(251,238,252,.75)"></p>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="banner" id="storeWarn" hidden>Bu tarayıcı dolabı kaydedemiyor. Eklediklerin sayfa kapanınca gider; Safari'de aç ve gizli sekme kullanma.</div>
+
+ <section class="view" id="v-bugun">
+  <div id="noItems" class="empty" hidden>
+   <h2>Önce dolabını doldur</h2>
+   <p style="margin:0 0 12px">Kıyafetlerinin fotoğraflarını Dolap sekmesinden ekle. Denemek istersen örnek bir dolapla da başlayabilirsin.</p>
+   <div class="row"><button class="btn" type="button" id="goDolap">Dolaba git</button><button class="btn alt" type="button" data-demo="a">Örnek: gömlek, pantolon</button><button class="btn alt" type="button" data-demo="b">Örnek: elbise, etek</button></div>
+  </div>
+  <div id="askBox">
+   <div class="q"><h3>Bugün nasılsın?</h3><div class="chips" id="q-ruh" role="group" aria-label="Ruh hali"></div></div>
+   <div class="q"><h3>Gün nasıl geçecek?</h3><div class="chips" id="q-plan" role="group" aria-label="Gün planı"></div></div>
+   <div class="q"><h3>Nasıl görünmek istersin?</h3><div class="chips" id="q-gor" role="group" aria-label="Görünüm"></div></div>
+   <button class="go" type="button" id="make">Kombinimi hazırla</button>
+   <p class="note" id="makeNote"></p>
+  </div>
+  <div id="result" hidden>
+   <div class="today" id="todayCols"></div>
+   <div class="pager"><h2 style="margin:0">Bugünün kombinleri</h2><div class="row"><button class="btn alt" type="button" id="prevO" aria-label="Önceki kombin">‹</button><button class="btn alt" type="button" id="nextO" aria-label="Sonraki kombin">›</button></div></div>
+   <div class="outs" id="outs" tabindex="0" aria-label="Kombinler"></div>
+   <div class="row"><button class="btn alt" type="button" id="again">Başka öner</button></div>
+   <p class="msg" id="wornMsg" role="status"></p>
+  </div>
+ </section>
+
+ <section class="view" id="v-dolap" hidden>
+  <div class="addbar">
+   <label class="btn" for="pick">Fotoğraf ekle</label>
+   <input id="pick" type="file" accept="image/*" multiple>
+   <span id="countLine" class="note" style="margin:0"></span>
+  </div>
+  <p class="note">Seçim ekranında <b>Albümler</b> sekmesinden <b>Dolap</b> albümüne gir; birden çok fotoğrafı birlikte seçebilirsin. Uygulama yalnızca seçtiklerini görür, galerinin geri kalanına erişmez.</p>
+  <div class="chips" id="fSlot" role="group" aria-label="Filtre" style="margin-top:14px"></div>
+  <div id="closet"></div>
+ </section>
+
+ <section class="view" id="v-ayar" hidden>
+  <div class="card">
+   <h2>Konum</h2>
+   <p style="margin:0 0 10px" id="placeLine">Hava durumu için konum seçilmedi.</p>
+   <div class="row"><button class="btn" type="button" id="useGps">Konumumu kullan</button></div>
+   <p class="note">Konum izni vermek istemezsen şehrini ara:</p>
+   <div class="row" style="flex-wrap:nowrap"><input type="text" id="city" autocomplete="address-level2" aria-label="Şehir" placeholder="Örn. Erzurum"><button class="btn alt" type="button" id="citySearch">Ara</button></div>
+   <div class="chips" id="cityRes" style="margin-top:10px"></div>
+   <p class="msg" id="placeMsg" role="status"></p>
+  </div>
+  <div class="card">
+   <h2>Yedek</h2>
+   <p style="margin:0 0 10px">Dolabın yalnızca bu telefonda duruyor, hiçbir sunucuya gitmez. Telefon değişirse ya da Safari verileri silinirse diye ara sıra yedek al; yedek dosyası fotoğrafları da içerir. Yedeği Dosyalar'a kaydedebilir ya da kendine gönderebilirsin.</p>
+   <div class="row">
+    <button class="btn" type="button" id="backup">Yedek al</button>
+    <label class="btn alt" for="restore" style="display:inline-flex;align-items:center">Yedekten yükle</label>
+    <input id="restore" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0">
+   </div>
+   <p class="msg" id="bkMsg" role="status"></p>
+  </div>
+  <div class="card" id="demoCard" hidden>
+   <h2>Örnek kıyafetler</h2>
+   <p style="margin:0 0 10px">Dolabında deneme için eklenen örnek kıyafetler var.</p>
+   <button class="btn alt" type="button" id="rmDemo">Örnekleri kaldır</button>
+  </div>
+  <div class="card">
+   <h2>Ana ekrana ekle</h2>
+   <p style="margin:0">iPhone'da Safari'de paylaş düğmesinden <b>Ana Ekrana Ekle</b>'yi seç. Android'de Chrome menüsünden <b>Ana ekrana ekle</b>'ye dokun. Sonra her sabah tek dokunuşla açılır.</p>
+  </div>
+ </section>
+</main>
+
+<nav aria-label="Bölümler">
+ <button type="button" data-tab="bugun" aria-current="page">Bugün</button>
+ <button type="button" data-tab="dolap">Dolap</button>
+ <button type="button" data-tab="ayar">Ayarlar</button>
+</nav>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle">
+ <div class="panel">
+  <div class="ph"><div class="pc" id="shImg"></div><div><h2 id="shTitle" style="margin:0">Kıyafet</h2><p class="note" id="shStep" style="margin:2px 0 0"></p></div></div>
+  <div class="field"><b>Ne bu?</b><div class="chips" id="shTur"></div></div>
+  <div class="field"><b>Rengi</b><div class="chips" id="shRenk" style="gap:10px"></div><p class="note" id="shRenkAd"></p></div>
+  <div class="field"><b>Kalınlığı</b><div class="chips" id="shKal"></div></div>
+  <div class="field"><b>Tarzı</b><div class="chips" id="shTarz"></div></div>
+  <div class="field"><b>Adı (isteğe bağlı)</b><input type="text" id="shAd" placeholder="Örn. lacivert keten gömlek"></div>
+  <div class="row" style="margin-top:16px">
+   <button class="btn" type="button" id="shSave">Kaydet</button>
+   <button class="btn alt" type="button" id="shSkip">Vazgeç</button>
+   <button class="btn warn" type="button" id="shDel" hidden>Sil</button>
+  </div>
+  <p class="msg" id="shMsg" role="status"></p>
+ </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
