@@ -82,6 +82,17 @@ header .chip[aria-pressed=true]{background:var(--bandink);color:#3d1d43;border-c
 .addbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
 .addbar label.btn{display:inline-flex;align-items:center}
 .addbar input{position:absolute;width:1px;height:1px;opacity:0}
+.rv{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rv>.pc{width:96px;flex:none;background:var(--card)}
+.rv .pc img{object-fit:contain}
+.rvb{flex:1;display:flex;flex-direction:column;gap:8px}
+.rvb select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);font-size:16px;min-height:44px}
+.ck{display:flex;gap:8px;align-items:center;font-weight:600;min-height:32px}
+.ck input{width:22px;height:22px}
+.mk{display:flex;justify-content:center;background:var(--bg);border-radius:12px;padding:6px}
+.mk svg{height:260px;width:auto;max-width:100%}
+.mkrow{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:14px;align-items:start}
+.mkrow .mk svg{height:220px}
 .sec{margin:18px 0 8px;font-size:15px;color:var(--mute);font-weight:600}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{flex:1;max-width:220px;border:0;background:transparent;padding:10px 4px;min-height:60px;font-weight:600;color:var(--mute);font-size:15px}
@@ -144,18 +155,22 @@ input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;pa
    <div class="today" id="todayCols"></div>
    <div class="pager"><h2 style="margin:0">Bugünün kombinleri</h2><div class="row"><button class="btn alt" type="button" id="prevO" aria-label="Önceki kombin">‹</button><button class="btn alt" type="button" id="nextO" aria-label="Sonraki kombin">›</button></div></div>
    <div class="outs" id="outs" tabindex="0" aria-label="Kombinler"></div>
-   <div class="row"><button class="btn alt" type="button" id="again">Başka öner</button></div>
-   <p class="msg" id="wornMsg" role="status"></p>
+   <div class="row"><button class="btn alt" type="button" id="again">Başka öner</button><label class="btn alt" for="pickToday" style="display:inline-flex;align-items:center">Bugün giydiğimin fotoğrafı</label></div>
+   <p class="msg" id="wornMsg" role="status"></p><p class="msg" id="todayMsg" role="status"></p>
   </div>
  </section>
 
  <section class="view" id="v-dolap" hidden>
   <div class="addbar">
-   <label class="btn" for="pick">Fotoğraf ekle</label>
+   <label class="btn" for="pick">Fotoğraflardan ekle</label>
    <input id="pick" type="file" accept="image/*" multiple>
-   <span id="countLine" class="note" style="margin:0"></span>
+   <button class="btn alt" type="button" id="quickAdd">Fotoğrafsız ekle</button>
+   <label class="btn alt" for="pickToday">Bugün giydiğim</label>
+   <input id="pickToday" type="file" accept="image/*">
   </div>
-  <p class="note">Seçim ekranında <b>Albümler</b> sekmesinden <b>Dolap</b> albümüne gir; birden çok fotoğrafı birlikte seçebilirsin. Uygulama yalnızca seçtiklerini görür, galerinin geri kalanına erişmez.</p>
+  <p class="msg" id="countLine" role="status"></p>
+  <p class="note">Üzerinde kıyafet olan fotoğraflarını galeriden topluca seçebilirsin; tişört, pantolon, ayakkabı, çanta gibi parçaları uygulama kendisi ayırır, sen yalnızca yanlışları düzeltirsin. Ayırma telefonun içinde yapılır, fotoğraflar hiçbir yere gönderilmez. İlk seferde tanıma modeli bir kez iner (yaklaşık 30 MB, Wi-Fi önerilir).</p>
+  <p class="note"><b>Bugün giydiğim</b>: o günkü tek bir fotoğrafını seç; dolabındaki parçalar giyildi sayılır, olmayanlar dolaba eklenir.</p>
   <div class="chips" id="fSlot" role="group" aria-label="Filtre" style="margin-top:14px"></div>
   <div id="closet"></div>
  </section>
@@ -169,6 +184,16 @@ input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;pa
    <div class="row" style="flex-wrap:nowrap"><input type="text" id="city" autocomplete="address-level2" aria-label="Şehir" placeholder="Örn. Erzurum"><button class="btn alt" type="button" id="citySearch">Ara</button></div>
    <div class="chips" id="cityRes" style="margin-top:10px"></div>
    <p class="msg" id="placeMsg" role="status"></p>
+  </div>
+  <div class="card">
+   <h2>Manken</h2>
+   <p style="margin:0 0 10px">Kombinler bu mankenin üstünde gösterilir. Yüzünü bir fotoğrafından alır; fotoğraf telefonda kalır.</p>
+   <div class="mkrow"><div class="mk" id="mkPrev"></div><div>
+    <div class="field"><b>Gövde</b><div class="chips" id="mkBody"></div></div>
+    <div class="field"><b>Ten rengi</b><div class="chips" id="mkSkin" style="gap:10px"></div></div>
+    <div class="row"><label class="btn" for="mkFace" style="display:inline-flex;align-items:center">Yüz fotoğrafı seç</label><input id="mkFace" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"><button class="btn alt" type="button" id="mkFaceRm" hidden>Yüzü kaldır</button></div>
+    <p class="msg" id="mkMsg" role="status"></p>
+   </div></div>
   </div>
   <div class="card">
    <h2>Yedek</h2>
@@ -206,12 +231,27 @@ input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;pa
   <div class="field"><b>Kalınlığı</b><div class="chips" id="shKal"></div></div>
   <div class="field"><b>Tarzı</b><div class="chips" id="shTarz"></div></div>
   <div class="field"><b>Adı (isteğe bağlı)</b><input type="text" id="shAd" placeholder="Örn. lacivert keten gömlek"></div>
+  <div class="field"><b>Fotoğraf</b><div class="row"><label class="btn alt" for="shPhoto" id="shPhotoL" style="display:inline-flex;align-items:center">Fotoğraf ekle</label><input id="shPhoto" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"><button class="btn alt" type="button" id="shCrop" hidden>Kırp</button></div>
+   <div id="cropBox" hidden style="margin-top:10px"><canvas id="cropCv" style="max-width:100%;touch-action:none;border-radius:10px;display:block"></canvas><div class="row" style="margin-top:8px"><button class="btn" type="button" id="cropOk">Kırpmayı uygula</button><button class="btn alt" type="button" id="cropCancel">Vazgeç</button></div></div></div>
   <div class="row" style="margin-top:16px">
    <button class="btn" type="button" id="shSave">Kaydet</button>
+   <button class="btn alt" type="button" id="shSaveNext" hidden>Kaydet, yenisini ekle</button>
    <button class="btn alt" type="button" id="shSkip">Vazgeç</button>
    <button class="btn warn" type="button" id="shDel" hidden>Sil</button>
   </div>
   <p class="msg" id="shMsg" role="status"></p>
+ </div>
+</div>
+
+<div class="sheet" id="rev" hidden role="dialog" aria-modal="true" aria-labelledby="revTitle">
+ <div class="panel">
+  <h2 id="revTitle">Bulunan kıyafetler</h2>
+  <p class="msg" id="revMsg" role="status" style="margin:0 0 10px"></p>
+  <div id="revList"></div>
+  <div class="row" style="margin-top:14px;position:sticky;bottom:0;background:var(--bg);padding:8px 0">
+   <button class="btn" type="button" id="revOk" disabled>Seçilenleri dolaba ekle</button>
+   <button class="btn alt" type="button" id="revCancel">Vazgeç</button>
+  </div>
  </div>
 </div>
 
